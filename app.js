@@ -22,7 +22,7 @@ const cif = "B12345678";
 const ciudad = "Granada";
 const socio = {
     nombreSocio: nombre,
-    tarifa: ["completa", "mañanas"]
+    tarifa: ["Completa", "Mañanas"]
 };
 
 const reciboCuota = {
@@ -35,7 +35,8 @@ const reciboCuota = {
     }, 
     socio: socio,
     concepto: "Cuota mensual",
-    unidades: 1,
+    tarifa: socio.tarifa[0],
+    meses: "Diciembre",
     precioUnitario: 35 ,
     pagada: false
 };
@@ -51,7 +52,7 @@ console.log(reciboCuota.campo);
 
 reciboCuota.pagada = true;
 console.log(reciboCuota.pagada);
-reciboCuota.formaPago = "tarjeta";
+reciboCuota.formaPago = "Tarjeta";
 console.log(reciboCuota.formaPago);
 reciboCuota.notas = "Cliente con asma";
 delete reciboCuota.notas;
@@ -61,9 +62,11 @@ pintarFicha("#ficha-principal", `Recibo ${reciboCuota.numero}`, {
     Cliente: reciboCuota.cliente.nombre,
     NIF: reciboCuota.cliente.nif,
     Socio: reciboCuota.socio.nombreSocio,
+    Tarifa: reciboCuota.tarifa,
     Concepto: reciboCuota.concepto,
-    Unidades: reciboCuota.unidades,
+    Meses: reciboCuota.meses,
     Precio: `${reciboCuota.precioUnitario} ${configuracion.moneda.codigo}`,
+    Importe: `${reciboCuota.precioUnitario * 1.21} ${configuracion.moneda.codigo}`,
     Pagada: reciboCuota.pagada ? "Sí" : "No",
     "Forma de pago": reciboCuota.formaPago || "Pendiente"
 });
