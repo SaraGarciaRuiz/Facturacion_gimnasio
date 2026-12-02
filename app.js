@@ -70,3 +70,34 @@ pintarFicha("#ficha-principal", `Recibo ${reciboCuota.numero}`, {
     Pagada: reciboCuota.pagada ? "Sí" : "No",
     "Forma de pago": reciboCuota.formaPago || "Pendiente"
 });
+
+//copia
+const copia = reciboCuota;
+console.log(copia === reciboCuota);
+
+//copia superficial - no es suficiente porque solo vuelca las propiedades, pero no lo copia, además de ser una copia superficial, solo copia el primer nivel, si una propiedad tiene otro objeto, ese objeto no se copia, sino que se referencia, por lo que si modificamos el objeto 
+const copiaSuperficial = {... reciboCuota, numero: "RC-002"};
+console.log(copiaSuperficial === reciboCuota);
+console.log(copiaSuperficial.cliente === reciboCuota.cliente);
+
+// clonar una factura
+const duplicado = structuredClone(reciboCuota);
+duplicado.numero = "RC-002";
+duplicado.meses = "Enero";
+duplicado.cliente.tarifa = "Mañanas";
+
+console.log(reciboCuota.numero, reciboCuota.cliente.email);
+console.log(duplicado.numero, duplicado.cliente.email);
+
+pintarFicha("#oferta", `Recibo ${duplicado.numero}`, {
+    Fecha: duplicado.fecha,
+    Cliente: duplicado.cliente.nombre,
+    NIF: duplicado.cliente.nif,
+    Tarifa: duplicado.tarifa,
+    Concepto: duplicado.concepto,
+    Meses: duplicado.meses,
+    Precio: `${duplicado.precioUnitario} ${configuracion.moneda.codigo}`,
+    Importe: `${duplicado.precioUnitario * 1.21} ${configuracion.moneda.codigo}`,
+    Pagada: duplicado.pagada ? "Sí" : "No",
+    "Forma de pago": duplicado.formaPago || "Pendiente"
+});
