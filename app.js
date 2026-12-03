@@ -75,7 +75,7 @@ pintarFicha("#ficha-principal", `Recibo ${reciboCuota.numero}`, {
 const copia = reciboCuota;
 console.log(copia === reciboCuota);
 
-//copia superficial - no es suficiente porque solo vuelca las propiedades, pero no lo copia, además de ser una copia superficial, solo copia el primer nivel, si una propiedad tiene otro objeto, ese objeto no se copia, sino que se referencia, por lo que si modificamos el objeto 
+//copia superficial - no es suficiente porque solo vuelca las propiedades, pero no lo copia, además de ser una copia superficial, solo copia el primer nivel, si una propiedad tiene otro objeto, ese objeto no se copia, sino que se referencia apuntando al original
 const copiaSuperficial = {... reciboCuota, numero: "RC-002"};
 console.log(copiaSuperficial === reciboCuota);
 console.log(copiaSuperficial.cliente === reciboCuota.cliente);
@@ -101,3 +101,63 @@ pintarFicha("#oferta", `Recibo ${duplicado.numero}`, {
     Pagada: duplicado.pagada ? "Sí" : "No",
     "Forma de pago": duplicado.formaPago || "Pendiente"
 });
+
+/*calcular importes con metodos y this.*/
+const operaciones ={
+    calcularDescuento(){
+        return this.precioUnitario * 0.90;
+    },   
+    calcularIva(){
+        return this.calcularDescuento() * configuracion.iva;
+
+    },
+    calcularTotal(){
+        return this.calcularDescuento() + this.calcularIva();
+    }
+};
+
+reciboCuota.calcularDescuento = operaciones.calcularDescuento;
+reciboCuota.calcularIva = operaciones.calcularIva;
+reciboCuota.calcularTotal = operaciones.calcularTotal;
+
+duplicado.calcularDescuento = operaciones.calcularDescuento;
+duplicado.calcularIva = operaciones.calcularIva;
+duplicado.calcularTotal = operaciones.calcularTotal;
+
+console.log(reciboCuota.calcularDescuento());
+console.log(duplicado.calcularDescuento());
+
+function pintarFacturas(){
+pintarFicha("#ficha-principal", `Recibo ${reciboCuota.numero}`, {
+    Fecha: reciboCuota.fecha,
+    Cliente: reciboCuota.cliente.nombre,
+    NIF: reciboCuota.cliente.nif,
+    Socio: reciboCuota.socio.nombreSocio,
+    Tarifa: reciboCuota.tarifa,
+    Concepto: reciboCuota.concepto,
+    Meses: reciboCuota.meses,
+    Precio: `${reciboCuota.precioUnitario} ${configuracion.moneda.codigo}`,
+    Importe: `${reciboCuota.precioUnitario * 1.21} ${configuracion.moneda.codigo}`,
+    Pagada: reciboCuota.pagada ? "Sí" : "No",
+    "Forma de pago": reciboCuota.formaPago || "Pendiente",
+    Descuento: `${reciboCuota.calcularDescuento()} ${configuracion.moneda.codigo}`,
+    IVA: `${reciboCuota.calcularIva()} ${configuracion.moneda.codigo}`,
+    Total: `${reciboCuota.calcularTotal()} ${configuracion.moneda.codigo}`
+});
+
+pintarFicha("#oferta", `Recibo ${duplicado.numero}`, {
+    Fecha: duplicado.fecha,
+    Cliente: duplicado.cliente.nombre,
+    NIF: duplicado.cliente.nif,
+    Tarifa: duplicado.tarifa,
+    Concepto: duplicado.concepto,
+    Meses: duplicado.meses,
+    Precio: `${duplicado.precioUnitario} ${configuracion.moneda.codigo}`,
+    Importe: `${duplicado.precioUnitario * 1.21} ${configuracion.moneda.codigo}`,
+    Pagada: duplicado.pagada ? "Sí" : "No",
+    "Forma de pago": duplicado.formaPago || "Pendiente",
+    Total: `${duplicado.calcularTotal()} ${configuracion.moneda.codigo}`
+});
+
+}
+pintarFacturas();
