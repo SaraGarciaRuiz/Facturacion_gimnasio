@@ -20,6 +20,7 @@ console.log(Object.isFrozen(configuracion));
 const nombre = "Pilates reformer";
 const cif = "B12345678";
 const ciudad = "Granada";
+const iban = "ES12 1212 3232 1331 1394";
 const socio = {
     nombreSocio: nombre,
     tarifa: ["Completa", "Mañanas"]
@@ -161,3 +162,7 @@ pintarFicha("#oferta", `Recibo ${duplicado.numero}`, {
 
 }
 pintarFacturas();
+
+console.log(reciboCuota.socio.domiciliacion.iban);
+console.log(reciboCuota.socio.domiciliacion?.iban);
+console.log(reciboCuota.socio.domiciliacion?.iban ?? "Pago en recepción");
