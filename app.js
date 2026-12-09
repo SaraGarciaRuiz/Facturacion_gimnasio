@@ -128,7 +128,7 @@ duplicado.calcularTotal = operaciones.calcularTotal;
 console.log(reciboCuota.calcularDescuento());
 console.log(duplicado.calcularDescuento());
 
-function pintarFacturas(){
+/*function pintarFacturas(){
 pintarFicha("#ficha-principal", `Recibo ${reciboCuota.numero}`, {
     Fecha: reciboCuota.fecha,
     Cliente: reciboCuota.cliente.nombre,
@@ -161,8 +161,53 @@ pintarFicha("#oferta", `Recibo ${duplicado.numero}`, {
 });
 
 }
+*/
+
 pintarFacturas();
 
-console.log(reciboCuota.socio.domiciliacion.iban);
 console.log(reciboCuota.socio.domiciliacion?.iban);
 console.log(reciboCuota.socio.domiciliacion?.iban ?? "Pago en recepción");
+
+const {numero, concepto} = reciboCuota;
+console.log(numero, concepto);
+
+const {socio: numeroSocio, tarifa = "Completa" } = duplicado;
+console.log(numeroSocio, tarifa);
+
+function calcularTotales(operaciones){
+    return{
+        base: operaciones.calcularDescuento(),
+        iva: operaciones.calcularIva(),
+        total: operaciones.calcularTotal()
+    };
+}
+
+function pintarResumen(selector, {
+    numero,
+    fecha, 
+    concepto,
+    unidades,
+    cliente: {nombre, nif, direccion, telefono = "Sin indicar" }
+}, {base, iva, total }) {
+    const [anio, mes, dia] = fecha.split("-");
+    const { moneda } = configuracion;
+
+    pintarFicha(selector, `Recibo ${numero}`, {
+        Fecha: `${dia}/${mes}/${anio}`,
+        Cliente: `${nombre} (${nif})}`,
+        "Envío a": direccion?.ciudad ?? "Sin indicar",
+        Teléfono: telefono,
+        Concepto: concepto,
+        Unidades: unidades,
+        Base: `${base} ${moneda}`,
+        IVA: `${iva} ${moneda}`,
+        Total: `${total} ${moneda}`
+    });
+}
+
+function pintarFacturas(){
+    pintarResumen("#ficha-principal", reciboCuota, calcularTotales(reciboCuota));
+    pintarResumen("#oferta", duplicado, calcularTotales(duplicado));
+}
+pintarFacturas();
+
