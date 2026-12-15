@@ -128,7 +128,7 @@ duplicado.calcularTotal = operaciones.calcularTotal;
 console.log(reciboCuota.calcularDescuento());
 console.log(duplicado.calcularDescuento());
 
-/*function pintarFacturas(){
+function pintarFacturas(){
 pintarFicha("#ficha-principal", `Recibo ${reciboCuota.numero}`, {
     Fecha: reciboCuota.fecha,
     Cliente: reciboCuota.cliente.nombre,
@@ -161,7 +161,7 @@ pintarFicha("#oferta", `Recibo ${duplicado.numero}`, {
 });
 
 }
-*/
+
 
 pintarFacturas();
 
@@ -205,9 +205,8 @@ function pintarResumen(selector, {
     });
 }
 
-function pintarFacturas(){
-    pintarResumen("#ficha-principal", reciboCuota, calcularTotales(reciboCuota));
-    pintarResumen("#oferta", duplicado, calcularTotales(duplicado));
+function pintarFacturas2(){
+    pintarResumen("#resumen-principal", reciboCuota, calcularTotales(reciboCuota));
+    pintarResumen("#resumen-oferta", duplicado, calcularTotales(duplicado));
 }
-pintarFacturas();
-
+pintarFacturas2();
