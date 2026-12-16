@@ -66,7 +66,7 @@ pintarFicha("#ficha-principal", `Recibo ${reciboCuota.numero}`, {
     Tarifa: reciboCuota.tarifa,
     Concepto: reciboCuota.concepto,
     Meses: reciboCuota.meses,
-    Precio: `${reciboCuota.precioUnitario} ${configuracion.moneda.codigo}`,
+    Precio: `${reciboCuota.precioUnitario.toFixed(2)} ${configuracion.moneda.codigo}`,
     Importe: `${reciboCuota.precioUnitario * 1.21} ${configuracion.moneda.codigo}`,
     Pagada: reciboCuota.pagada ? "Sí" : "No",
     "Forma de pago": reciboCuota.formaPago || "Pendiente"
@@ -97,7 +97,7 @@ pintarFicha("#oferta", `Recibo ${duplicado.numero}`, {
     Tarifa: duplicado.tarifa,
     Concepto: duplicado.concepto,
     Meses: duplicado.meses,
-    Precio: `${duplicado.precioUnitario} ${configuracion.moneda.codigo}`,
+    Precio: `${duplicado.precioUnitario.toFixed(2)} ${configuracion.moneda.codigo}`,
     Importe: `${duplicado.precioUnitario * 1.21} ${configuracion.moneda.codigo}`,
     Pagada: duplicado.pagada ? "Sí" : "No",
     "Forma de pago": duplicado.formaPago || "Pendiente"
@@ -137,13 +137,13 @@ pintarFicha("#ficha-principal", `Recibo ${reciboCuota.numero}`, {
     Tarifa: reciboCuota.tarifa,
     Concepto: reciboCuota.concepto,
     Meses: reciboCuota.meses,
-    Precio: `${reciboCuota.precioUnitario} ${configuracion.moneda.codigo}`,
+    Precio: `${reciboCuota.precioUnitario.toFixed(2)} ${configuracion.moneda.codigo}`,
     Importe: `${reciboCuota.precioUnitario * 1.21} ${configuracion.moneda.codigo}`,
     Pagada: reciboCuota.pagada ? "Sí" : "No",
     "Forma de pago": reciboCuota.formaPago || "Pendiente",
-    Descuento: `${reciboCuota.calcularDescuento()} ${configuracion.moneda.codigo}`,
-    IVA: `${reciboCuota.calcularIva()} ${configuracion.moneda.codigo}`,
-    Total: `${reciboCuota.calcularTotal()} ${configuracion.moneda.codigo}`
+    Descuento: `${reciboCuota.calcularDescuento().toFixed(2)} ${configuracion.moneda.codigo}`,
+    IVA: `${reciboCuota.calcularIva().toFixed(2)} ${configuracion.moneda.codigo}`,
+    Total: `${reciboCuota.calcularTotal().toFixed(2)} ${configuracion.moneda.codigo}`
 });
 
 pintarFicha("#oferta", `Recibo ${duplicado.numero}`, {
@@ -153,11 +153,11 @@ pintarFicha("#oferta", `Recibo ${duplicado.numero}`, {
     Tarifa: duplicado.tarifa,
     Concepto: duplicado.concepto,
     Meses: duplicado.meses,
-    Precio: `${duplicado.precioUnitario} ${configuracion.moneda.codigo}`,
+    Precio: `${duplicado.precioUnitario.toFixed(2)} ${configuracion.moneda.codigo}`,
     Importe: `${duplicado.precioUnitario * 1.21} ${configuracion.moneda.codigo}`,
     Pagada: duplicado.pagada ? "Sí" : "No",
     "Forma de pago": duplicado.formaPago || "Pendiente",
-    Total: `${duplicado.calcularTotal()} ${configuracion.moneda.codigo}`
+    Total: `${duplicado.calcularTotal().toFixed(2)} ${configuracion.moneda.codigo}`
 });
 
 }
